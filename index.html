@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechService Auto | Bilverkstad i Malmö</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        
+        #heroCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .hero-container {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cta-button {
+            background: white;
+            color: #dc2626;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Hero Section -->
+    <section class="hero-container">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-content">
+            <h1>TechService Auto</h1>
+            <p>Professionell bilverkstad för alla märken</p>
+            <a href="tel:+46701234570" class="cta-button">Ring oss nu</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-16 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Våra tjänster</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Skräddarsydd service</h3>
+                    <p class="text-gray-600">Service enligt bil-fabrikantens riktlinjer. Från 890 kr</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Diagnostik & reparation</h3>
+                    <p class="text-gray-600">Avancerad datoriserad diagnostik och reparation. Från 1200 kr</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Däck & bromsar</h3>
+                    <p class="text-gray-600">Byte och service av däck, bromsar och hjulupphängning. Från 650 kr</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Motorreparation</h3>
+                    <p class="text-gray-600">Omfattande motor- och transmissionservice. Från 2500 kr</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Elektrisk service</h3>
+                    <p class="text-gray-600">Batteribyte, alternator, startmotor och elanläggning. Från 400 kr</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Lackering & kaross</h3>
+                    <p class="text-gray-600">Omlackering, dellackering och karossarbete. Prisuppgift på förfrågan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 px-4 bg-red-700 text-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Boka verkstadsbesök</h2>
+            <p class="mb-8 text-lg">Snabb och professionell service för din bil</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <a href="tel:+46701234570" class="bg-white text-red-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition">📞 070-123 45 70</a>
+                <a href="https://maps.google.com/maps/search/techservice+auto+malmo" target="_blank" class="bg-white text-red-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-100 transition">📍 Besök vår verkstad</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-4 text-center">
+        <p>&copy; 2026 TechService Auto. Alla rättigheter förbehållna.</p>
+    </footer>
+
+    <script>
+        // Three.js 3D Rotating Car Wheel
+        const canvas = document.getElementById('heroCanvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 600, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, 600);
+        renderer.setClearColor(0x000000, 0);
+        camera.position.z = 3;
+
+        // Create rotating wheel (gear shape)
+        const torusGeometry = new THREE.TorusGeometry(1.5, 0.5, 32, 32);
+        const material = new THREE.MeshStandardMaterial({ 
+            color: 0xdc2626,
+            metalness: 0.8,
+            roughness: 0.2
+        });
+        const wheel = new THREE.Mesh(torusGeometry, material);
+        
+        // Add lighting for metallic effect
+        const light1 = new THREE.PointLight(0xffffff, 1, 100);
+        light1.position.set(5, 5, 5);
+        scene.add(light1);
+        
+        const light2 = new THREE.PointLight(0xffffff, 0.5, 100);
+        light2.position.set(-5, -5, 5);
+        scene.add(light2);
+        
+        scene.add(wheel);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            wheel.rotation.z += 0.02;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, 600);
+        });
+    </script>
+</body>
+</html>
